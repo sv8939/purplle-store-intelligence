@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual Environments
+.venv/
+venv/
+dashboard_env/
+
+# Environment Variables
+.env
+
+# Databases
+*.db
+*.sqlite3
+data/*.db
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Output Files
+output/*
+!output/.gitkeep
+
+# Data & Models
+data/
+*.pt
+yolov8n.pt
+
+# Videos
+*.mp4
+
+# OS Files
+.DS_Store
+
+*.pt

@@ -1,0 +1,7 @@
+[run]
+omit =
+    pipeline/detect.py
+
+[report]
+fail_under = 70
+show_missing = True
