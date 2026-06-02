@@ -4,6 +4,7 @@ __pycache__
 .pytest_cache
 .git
 output
-data
-*.db
+
+# Ignore only generated files
+data/*.db
 *.pt
