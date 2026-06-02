@@ -1,0 +1,115 @@
+{
+  "stores": [
+    {
+      "store_id": "STORE_BLR_002",
+      "aliases": ["ST1008"],
+      "name": "Brigade_Bangalore",
+      "city": "Bangalore",
+      "open_hours": {
+        "start": "10:00",
+        "end": "22:00",
+        "timezone": "Asia/Kolkata"
+      },
+      "cameras": [
+        {
+          "camera_id": "CAM_ENTRY_01",
+          "source_file": "CAM 1.mp4",
+          "role": "entry",
+          "description": "Entry/exit threshold — primary door crossing"
+        },
+        {
+          "camera_id": "CAM_FLOOR_01",
+          "source_file": "CAM 2.mp4",
+          "role": "floor",
+          "description": "Main floor — makeup and skincare aisles"
+        },
+        {
+          "camera_id": "CAM_FLOOR_02",
+          "source_file": "CAM 3.mp4",
+          "role": "floor",
+          "description": "Main floor — hair, fragrance, personal care"
+        },
+        {
+          "camera_id": "CAM_BILLING_01",
+          "source_file": "CAM 4.mp4",
+          "role": "billing",
+          "description": "Billing counter and queue area"
+        },
+        {
+          "camera_id": "CAM_BILLING_02",
+          "source_file": "CAM 5.mp4",
+          "role": "billing",
+          "description": "Secondary billing / queue overflow angle"
+        }
+      ],
+      "zones": [
+        {
+          "zone_id": "ENTRY",
+          "label": "Store Entry",
+          "sku_zone": null,
+          "cameras": ["CAM_ENTRY_01"]
+        },
+        {
+          "zone_id": "MAKEUP",
+          "label": "Makeup",
+          "sku_zone": "MAKEUP",
+          "cameras": ["CAM_FLOOR_01", "CAM_FLOOR_02"]
+        },
+        {
+          "zone_id": "SKINCARE",
+          "label": "Skincare",
+          "sku_zone": "MOISTURISER",
+          "cameras": ["CAM_FLOOR_01", "CAM_FLOOR_02"]
+        },
+        {
+          "zone_id": "HAIR",
+          "label": "Hair Care",
+          "sku_zone": "HAIR",
+          "cameras": ["CAM_FLOOR_02"]
+        },
+        {
+          "zone_id": "FRAGRANCE",
+          "label": "Fragrance",
+          "sku_zone": "FRAGRANCE",
+          "cameras": ["CAM_FLOOR_02"]
+        },
+        {
+          "zone_id": "PERSONAL_CARE",
+          "label": "Personal Care",
+          "sku_zone": "PERSONAL_CARE",
+          "cameras": ["CAM_FLOOR_01"]
+        },
+        {
+          "zone_id": "BILLING",
+          "label": "Billing Counter",
+          "sku_zone": null,
+          "cameras": ["CAM_BILLING_01", "CAM_BILLING_02"]
+        }
+      ],
+      "zone_polygons": {
+        "CAM_ENTRY_01": {
+          "ENTRY": [[0.05, 0.15], [0.95, 0.15], [0.95, 0.85], [0.05, 0.85]],
+          "entry_line": [[0.0, 0.45], [1.0, 0.45]],
+          "entry_inbound_side": "top"
+        },
+        "CAM_FLOOR_01": {
+          "MAKEUP": [[0.05, 0.05], [0.55, 0.05], [0.55, 0.55], [0.05, 0.55]],
+          "SKINCARE": [[0.55, 0.05], [0.95, 0.05], [0.95, 0.55], [0.55, 0.55]],
+          "PERSONAL_CARE": [[0.05, 0.55], [0.95, 0.55], [0.95, 0.95], [0.05, 0.95]]
+        },
+        "CAM_FLOOR_02": {
+          "MAKEUP": [[0.05, 0.05], [0.45, 0.05], [0.45, 0.45], [0.05, 0.45]],
+          "SKINCARE": [[0.45, 0.05], [0.95, 0.05], [0.95, 0.45], [0.45, 0.45]],
+          "HAIR": [[0.05, 0.45], [0.45, 0.45], [0.45, 0.95], [0.05, 0.95]],
+          "FRAGRANCE": [[0.45, 0.45], [0.95, 0.45], [0.95, 0.95], [0.45, 0.95]]
+        },
+        "CAM_BILLING_01": {
+          "BILLING": [[0.1, 0.2], [0.9, 0.2], [0.9, 0.95], [0.1, 0.95]]
+        },
+        "CAM_BILLING_02": {
+          "BILLING": [[0.05, 0.15], [0.95, 0.15], [0.95, 0.9], [0.05, 0.9]]
+        }
+      }
+    }
+  ]
+}

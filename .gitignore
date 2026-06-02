@@ -25,12 +25,19 @@ output/*
 !output/.gitkeep
 
 # Data & Models
-data/
+
+# Ignore only generated DBs
+data/*.db
+
+# Ignore videos
+data/*.mp4
+*.mp4
+
+# Ignore model weights
 *.pt
 yolov8n.pt
 
-# Videos
-*.mp4
+
 
 # OS Files
 .DS_Store
