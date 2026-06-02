@@ -5,7 +5,10 @@ import plotly.express as px
 
 import os
 
-BASE_URL = os.getenv("API_URL", "http://api:8000")
+BASE_URL = os.getenv(
+    "API_URL",
+    "https://purplle-store-api.onrender.com"
+)
 DEFAULT_STORE = "STORE_BLR_002"
 
 st.set_page_config(
