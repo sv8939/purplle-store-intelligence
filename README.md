@@ -1,86 +1,199 @@
 # Purplle Store Intelligence System
 
-End-to-end AI pipeline: **raw CCTV → person detection → behavioral events → analytics API → dashboard**.
+AI-powered retail analytics platform that transforms raw CCTV footage into actionable business insights through computer vision, event processing, analytics APIs, and interactive dashboards.
 
-Built for Purplle Tech Challenge 2026 Round 2 (Brigade Bangalore Store).
+Built for **Purplle Tech Challenge 2026 – Round 2 (Brigade Bangalore Store)**.
 
 ---
 
-# Architecture
+## Live Demo
+
+### Dashboard
+
+https://purplle-store-dashboard.onrender.com
+
+### API Documentation
+
+https://purplle-store-api.onrender.com/docs
+
+### Source Code
+
+https://github.com/sv8939/purplle-store-intelligence
+
+---
+
+## Overview
+
+This system processes multi-camera retail store footage and generates business intelligence metrics such as:
+
+* Visitor count
+* Conversion rate
+* Zone dwell time
+* Queue depth
+* Customer funnel analytics
+* Heatmaps
+* Behavioral anomaly detection
+
+---
+
+## System Architecture
 
 ```text
-CCTV (5 Cameras)
-       ↓
-YOLOv8 + ByteTrack
-       ↓
-Zone & Session Logic
-       ↓
-JSONL Events
-       ↓
-FastAPI + SQLite
-       ↓
+CCTV Footage (5 Cameras)
+          │
+          ▼
+YOLOv8 Person Detection
+          │
+          ▼
+ByteTrack Multi-Object Tracking
+          │
+          ▼
+Session & Zone Logic
+          │
+          ▼
+Behavioral Events (JSONL)
+          │
+          ▼
+FastAPI Analytics Service
+          │
+          ▼
+SQLite Database
+          │
+          ▼
 Streamlit Dashboard
 ```
 
 ---
 
-# Features
+## Technology Stack
 
-* YOLOv8 person detection
-* ByteTrack multi-object tracking
-* Session tracking and re-entry handling
-* Zone analytics and dwell time calculation
-* Conversion funnel analysis
-* POS transaction correlation
-* Heatmap generation
-* Queue monitoring
-* Anomaly detection
-* FastAPI REST API
-* Streamlit dashboard
-* Dockerized deployment
+### Computer Vision
+
+* YOLOv8
+* ByteTrack
+* OpenCV
+* NumPy
+
+### Backend
+
+* FastAPI
+* SQLAlchemy
+* SQLite
+* Pydantic
+
+### Dashboard
+
+* Streamlit
+* Plotly
+* Pandas
+
+### Deployment
+
+* Docker
+* Docker Compose
+* Render
 
 ---
 
-# Project Structure
+## Features
+
+### Vision Pipeline
+
+* Person detection using YOLOv8
+* Multi-object tracking using ByteTrack
+* Multi-camera event generation
+* Session tracking
+* Re-entry detection
+
+### Retail Analytics
+
+* Unique visitor counting
+* Conversion funnel analysis
+* Zone dwell time analysis
+* Queue monitoring
+* Heatmap generation
+* Purchase correlation
+* Behavioral anomaly detection
+
+### Platform
+
+* REST API
+* Interactive dashboard
+* Dockerized deployment
+* Cloud deployment on Render
+
+---
+
+## Project Structure
 
 ```text
-app/                 FastAPI analytics service
-pipeline/            Detection and event generation
-dashboard/           Streamlit dashboard
-scripts/             Utility scripts
-data/                Store layouts and POS data
-docs/                Design documentation
-tests/               Test suite
-output/              Generated events
+.
+├── app/                  # FastAPI backend
+├── pipeline/             # Detection & tracking pipeline
+├── dashboard/            # Streamlit dashboard
+├── scripts/              # Utility scripts
+├── tests/                # Test suite
+├── docs/                 # Documentation
+├── data/                 # Store layouts & sample data
+├── output/               # Generated events
+├── docker-compose.yml
+├── Dockerfile
+└── README.md
 ```
 
 ---
 
-# Prerequisites
+## Store Configuration
 
-* Python 3.10
-* Docker Desktop
-* Git
+### Store ID
+
+```text
+STORE_BLR_002
+```
+
+### POS Alias
+
+```text
+ST1008
+```
 
 ---
 
-# Windows Quick Start
+## Camera Mapping
 
-## Clone Repository
+| Video     | Camera ID      | Purpose      |
+| --------- | -------------- | ------------ |
+| CAM 1.mp4 | CAM_ENTRY_01   | Entry / Exit |
+| CAM 2.mp4 | CAM_FLOOR_01   | Main Floor   |
+| CAM 3.mp4 | CAM_FLOOR_02   | Main Floor   |
+| CAM 4.mp4 | CAM_BILLING_01 | Billing      |
+| CAM 5.mp4 | CAM_BILLING_02 | Billing      |
+
+---
+
+## Local Setup
+
+### Prerequisites
+
+* Python 3.10+
+* Git
+* Docker Desktop
+
+### Clone Repository
 
 ```powershell
-git clone <repo-url>
-cd store-intelligence
+git clone https://github.com/sv8939/purplle-store-intelligence.git
+cd purplle-store-intelligence
 ```
 
-## Create Virtual Environment
+### Create Virtual Environment
 
 ```powershell
 python -m venv venv
 venv\Scripts\activate
 ```
 
-## Install Dependencies
+### Install Dependencies
 
 ```powershell
 pip install -r requirements.txt
@@ -88,13 +201,13 @@ pip install -r requirements.txt
 
 ---
 
-# Prepare POS Data
+## Prepare POS Data
 
 ```powershell
 python scripts\transform_pos.py
 ```
 
-Expected Output:
+Expected output:
 
 ```text
 Wrote 24 transactions to data\pos_transactions.csv
@@ -102,15 +215,15 @@ Wrote 24 transactions to data\pos_transactions.csv
 
 ---
 
-# Run Detection Pipeline
+## Run Detection Pipeline
 
-Development mode:
+Development Mode:
 
 ```powershell
 python -m pipeline.detect --cctv-dir data --max-frames 200
 ```
 
-Full processing:
+Full Processing:
 
 ```powershell
 python -m pipeline.detect --cctv-dir data
@@ -124,7 +237,7 @@ output/events/all_events.jsonl
 
 ---
 
-# Ingest Events
+## Ingest Events
 
 ```powershell
 python scripts\ingest_events.py --file output\events\all_events.jsonl
@@ -138,15 +251,13 @@ accepted=52 duplicates=0 rejected=0
 
 ---
 
-# Run Locally
-
-## Start API
+## Run API
 
 ```powershell
 python -m uvicorn app.main:app --reload
 ```
 
-API:
+API Docs:
 
 ```text
 http://localhost:8000/docs
@@ -154,7 +265,7 @@ http://localhost:8000/docs
 
 ---
 
-## Start Dashboard
+## Run Dashboard
 
 ```powershell
 streamlit run dashboard\app.py
@@ -168,23 +279,23 @@ http://localhost:8501
 
 ---
 
-# Docker Deployment
+## Docker Deployment
 
-Start entire system:
+Build and run the entire platform:
 
 ```powershell
 docker compose up --build
 ```
 
-This launches:
+Services:
 
-| Service             | URL                        |
-| ------------------- | -------------------------- |
-| FastAPI API         | http://localhost:8000      |
-| Swagger Docs        | http://localhost:8000/docs |
-| Streamlit Dashboard | http://localhost:8501      |
+| Service     | URL                        |
+| ----------- | -------------------------- |
+| FastAPI API | http://localhost:8000      |
+| API Docs    | http://localhost:8000/docs |
+| Dashboard   | http://localhost:8501      |
 
-Stop:
+Stop services:
 
 ```powershell
 docker compose down
@@ -192,38 +303,28 @@ docker compose down
 
 ---
 
-# API Endpoints
+## REST API Endpoints
 
-| Method | Endpoint               | Description         |
-| ------ | ---------------------- | ------------------- |
-| POST   | /events/ingest         | Batch ingest events |
-| GET    | /stores/{id}/metrics   | Store metrics       |
-| GET    | /stores/{id}/funnel    | Conversion funnel   |
-| GET    | /stores/{id}/heatmap   | Zone heatmap        |
-| GET    | /stores/{id}/anomalies | Store anomalies     |
-| GET    | /health                | Service health      |
-
----
-
-# Camera Mapping
-
-| Video     | Camera ID      | Purpose      |
-| --------- | -------------- | ------------ |
-| CAM 1.mp4 | CAM_ENTRY_01   | Entry / Exit |
-| CAM 2.mp4 | CAM_FLOOR_01   | Main Floor   |
-| CAM 3.mp4 | CAM_FLOOR_02   | Main Floor   |
-| CAM 4.mp4 | CAM_BILLING_01 | Billing      |
-| CAM 5.mp4 | CAM_BILLING_02 | Billing      |
+| Method | Endpoint               | Description        |
+| ------ | ---------------------- | ------------------ |
+| POST   | /events/ingest         | Ingest event batch |
+| GET    | /stores/{id}/metrics   | Store metrics      |
+| GET    | /stores/{id}/funnel    | Conversion funnel  |
+| GET    | /stores/{id}/heatmap   | Zone heatmap       |
+| GET    | /stores/{id}/anomalies | Anomaly detection  |
+| GET    | /health                | Health check       |
 
 ---
 
-# Testing
+## Testing
+
+Run tests:
 
 ```powershell
 pytest -v
 ```
 
-Expected:
+Expected result:
 
 ```text
 26 passed
@@ -231,44 +332,52 @@ Expected:
 
 ---
 
-# Store Information
+## Deployment
 
-Store ID:
+### API
 
-```text
-STORE_BLR_002
-```
+https://purplle-store-api.onrender.com/docs
 
-POS Alias:
+### Dashboard
 
-```text
-ST1008
-```
+https://purplle-store-dashboard.onrender.com
+
+### GitHub Repository
+
+https://github.com/sv8939/purplle-store-intelligence
 
 ---
 
-# Documentation
+## Documentation
 
 * docs/DESIGN.md
 * docs/CHOICES.md
 
 ---
 
-# Dashboard Preview
+## Dashboard Preview
 
-Add screenshots here before submission.
+### Dashboard Home
 
-Example:
-
-```markdown
-![Dashboard](docs/screenshots/dashboard.png)
-```
+![Dashboard](image.png)
 
 ---
 
-# Notes
+## Future Improvements
 
-* SQLite used for zero-configuration deployment.
-* FastAPI uses async SQLAlchemy.
-* Dashboard communicates with API through Docker network when containerized.
-* PostgreSQL migration requires minimal code changes due to SQLAlchemy abstraction.
+* PostgreSQL support
+* Real-time Kafka event streaming
+* Multi-store analytics
+* Advanced customer segmentation
+* Staff utilization analytics
+* Real-time alerting
+
+---
+
+## Notes
+
+* SQLite is used for lightweight deployment.
+* FastAPI uses asynchronous SQLAlchemy.
+* Dashboard communicates with the API through environment-configured endpoints.
+* Docker Compose runs the complete stack locally.
+* Cloud deployment is hosted on Render using Docker containers.
